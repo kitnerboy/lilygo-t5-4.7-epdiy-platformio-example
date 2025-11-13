@@ -105,7 +105,9 @@ void display_center_message(const char* text) {
     epd_write_string(&OpenSans26, text, &cursor_x, &cursor_y, fb, &font_props);
 
     epd_poweron();
-    err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
+    // err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
+    err = epd_hl_update_screen(&hl, MODE_DU, temperature);
+    
     delay(500);
     epd_poweroff();
     delay(1000);
@@ -122,7 +124,7 @@ void display_full_screen_left_aligned_text(const char* text) {
     // hardcoded to start at upper left corner
     // with bit of padding
     int cursor_x = 10;
-    int cursor_y = 30;
+    int cursor_y = 40;
     epd_write_string(&OpenSans26, text, &cursor_x, &cursor_y, fb, &font_props);
     /********************************************************/
 
@@ -150,7 +152,7 @@ void display_full_screen_left_aligned_text(const char* text) {
     /********************************************************/
 
     epd_poweron();
-    err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
+    err = epd_hl_update_screen(&hl, MODE_GL16, temperature);
     delay(500);
     epd_poweroff();
     delay(1000);
